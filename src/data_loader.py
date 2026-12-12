@@ -403,7 +403,9 @@ def create_region_data(json_data):
 
     # Aggregate stats
     for match in json_data:
-        nbPlayers = match["nbplayers"] if "nbplayers" in match else 8
+        nbPlayers = match.get("nbplayers", 8) or 8
+        if nbPlayers <= 1:
+            nbPlayers = 8
         if "regions" in match:
             for region in match["regions"]:
                 region_stats[region]["count"] += 1
